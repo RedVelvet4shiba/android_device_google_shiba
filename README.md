@@ -1,4 +1,8 @@
 # android_device_google_shiba
+
+> [!NOTE]
+> This could most likely be ported to husky too, but I do not have a device to test on, if you'd like to take the challenge, feel free to fork this DT and the patches and port it!
+
 LineageOS 18.1 (Android 11/R) for the Google Pixel 8 (shiba), running on the stock Android 17/C vendor, kernel and boot images.
 
 This is done by introducing system-side bridges that translate the Android 11/R HIDL framework to the vendor's AIDL HALs.
