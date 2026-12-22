@@ -1,0 +1,4 @@
+service shiba_keymint /system/bin/shiba_keymint
+    class early_hal
+    user keystore
+    group keystore

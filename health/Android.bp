@@ -1,0 +1,7 @@
+cc_binary {
+    name: "shiba_health",
+    defaults: ["android.hardware.health@2.1-impl-defaults"],
+    srcs: ["service.cpp"],
+    init_rc: ["shiba_health.rc"],
+    vintf_fragments: ["shiba_health.xml"],
+}

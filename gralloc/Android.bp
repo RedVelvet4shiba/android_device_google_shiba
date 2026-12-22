@@ -1,0 +1,51 @@
+cc_library_shared {
+    name: "libshiba_gralloc",
+    srcs: [
+        "android/**/*.aidl",
+        "Gralloc.cpp",
+    ],
+    aidl: {
+        local_include_dirs: ["."],
+    },
+    header_libs: ["libarect_headers"],
+    shared_libs: [
+        "android.hardware.graphics.allocator@4.0",
+        "android.hardware.graphics.mapper@4.0",
+        "libbinder",
+        "libcutils",
+        "libdl",
+        "libgralloctypes",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "libvndksupport",
+    ],
+    cpp_std: "c++17",
+}
+
+cc_library_shared {
+    name: "android.hardware.graphics.mapper@4.0-impl-shiba",
+    relative_install_path: "shiba/hw",
+    srcs: ["MapperPassthrough.cpp"],
+    shared_libs: [
+        "android.hardware.graphics.mapper@4.0",
+        "liblog",
+        "libshiba_gralloc",
+    ],
+    vintf_fragments: ["mapper.xml"],
+}
+
+cc_binary {
+    name: "shiba_allocator",
+    relative_install_path: "hw",
+    srcs: ["AllocatorService.cpp"],
+    shared_libs: [
+        "android.hardware.graphics.allocator@4.0",
+        "libbinder",
+        "libhidlbase",
+        "libshiba_gralloc",
+        "libutils",
+    ],
+    init_rc: ["shiba_allocator.rc"],
+    vintf_fragments: ["shiba_allocator.xml"],
+}

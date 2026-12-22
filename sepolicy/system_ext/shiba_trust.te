@@ -1,0 +1,7 @@
+type shiba_trust, domain, coredomain;
+type shiba_trust_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(shiba_trust)
+hal_server_domain(shiba_trust, hal_lineage_trust)
+hal_client_domain(shiba_trust, hal_usb)
+binder_use(shiba_trust)
+hwbinder_use(shiba_trust)

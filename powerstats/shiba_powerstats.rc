@@ -1,0 +1,4 @@
+service shiba_powerstats /system/bin/hw/shiba_powerstats
+    class hal
+    user system
+    group system

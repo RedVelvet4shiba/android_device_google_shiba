@@ -1,0 +1,43 @@
+package android.hardware.drm;
+
+interface IDrmPlugin {
+    void closeSession(in byte[] sessionId);
+    byte[] decrypt(in byte[] sessionId, in byte[] keyId, in byte[] input, in byte[] iv);
+    byte[] encrypt(in byte[] sessionId, in byte[] keyId, in byte[] input, in byte[] iv);
+    android.hardware.drm.HdcpLevels getHdcpLevels();
+    android.hardware.drm.KeyRequest getKeyRequest(in byte[] scope, in byte[] initData, in @utf8InCpp String mimeType, in int keyType, in android.hardware.drm.KeyValue[] optionalParameters);
+    android.hardware.drm.LogMessage[] getLogMessages();
+    android.hardware.drm.DrmMetricGroup[] getMetrics();
+    android.hardware.drm.NumberOfSessions getNumberOfSessions();
+    android.hardware.drm.KeySetId[] getOfflineLicenseKeySetIds();
+    int getOfflineLicenseState(in android.hardware.drm.KeySetId keySetId);
+    byte[] getPropertyByteArray(in @utf8InCpp String propertyName);
+    @utf8InCpp String getPropertyString(in @utf8InCpp String propertyName);
+    android.hardware.drm.ProvisionRequest getProvisionRequest(in @utf8InCpp String certificateType, in @utf8InCpp String certificateAuthority);
+    android.hardware.drm.SecureStop getSecureStop(in android.hardware.drm.SecureStopId secureStopId);
+    android.hardware.drm.SecureStopId[] getSecureStopIds();
+    android.hardware.drm.SecureStop[] getSecureStops();
+    int getSecurityLevel(in byte[] sessionId);
+    byte[] openSession(in int securityLevel);
+    android.hardware.drm.KeySetId provideKeyResponse(in byte[] scope, in byte[] response);
+    android.hardware.drm.ProvideProvisionResponseResult provideProvisionResponse(in byte[] response);
+    android.hardware.drm.KeyValue[] queryKeyStatus(in byte[] sessionId);
+    void releaseAllSecureStops();
+    void releaseSecureStop(in android.hardware.drm.SecureStopId secureStopId);
+    void releaseSecureStops(in android.hardware.drm.OpaqueData ssRelease);
+    void removeAllSecureStops();
+    void removeKeys(in byte[] sessionId);
+    void removeOfflineLicense(in android.hardware.drm.KeySetId keySetId);
+    void removeSecureStop(in android.hardware.drm.SecureStopId secureStopId);
+    boolean requiresSecureDecoder(in @utf8InCpp String mime, in int level);
+    void restoreKeys(in byte[] sessionId, in android.hardware.drm.KeySetId keySetId);
+    void setCipherAlgorithm(in byte[] sessionId, in @utf8InCpp String algorithm);
+    void setListener(in android.hardware.drm.IDrmPluginListener listener);
+    void setMacAlgorithm(in byte[] sessionId, in @utf8InCpp String algorithm);
+    void setPlaybackId(in byte[] sessionId, in @utf8InCpp String playbackId);
+    void setPropertyByteArray(in @utf8InCpp String propertyName, in byte[] value);
+    void setPropertyString(in @utf8InCpp String propertyName, in @utf8InCpp String value);
+    byte[] sign(in byte[] sessionId, in byte[] keyId, in byte[] message);
+    byte[] signRSA(in byte[] sessionId, in @utf8InCpp String algorithm, in byte[] message, in byte[] wrappedkey);
+    boolean verify(in byte[] sessionId, in byte[] keyId, in byte[] message, in byte[] signature);
+}

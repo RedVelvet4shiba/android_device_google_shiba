@@ -1,0 +1,35 @@
+service shiba_c2_samsung /system/bin/hw/shiba_c2_launcher /vendor/bin/hw/samsung.hardware.media.c2@1.2-service
+    class hal
+    user mediacodec
+    group camera mediadrm drmrpc
+    ioprio rt 4
+    seclabel u:r:mediacodec_samsung:s0
+    writepid /dev/cpuset/foreground/tasks
+    disabled
+
+service shiba_c2_google /system/bin/hw/shiba_c2_launcher /vendor/bin/hw/google.hardware.media.c2@2.0-service
+    class hal
+    user mediacodec
+    group camera mediadrm drmrpc
+    ioprio rt 4
+    capabilities SYS_NICE
+    seclabel u:r:mediacodec_google:s0
+    disabled
+
+on property:init.svc.android-hardware-media-c2-hal-1-2=running
+    stop android-hardware-media-c2-hal-1-2
+
+on property:init.svc.android-hardware-media-c2-hal-1-2=restarting
+    stop android-hardware-media-c2-hal-1-2
+
+on property:init.svc.android-hardware-media-c2-hal-1-2=stopped
+    start shiba_c2_samsung
+
+on property:init.svc.android-hardware-media-c2-hal-2-0-google=running
+    stop android-hardware-media-c2-hal-2-0-google
+
+on property:init.svc.android-hardware-media-c2-hal-2-0-google=restarting
+    stop android-hardware-media-c2-hal-2-0-google
+
+on property:init.svc.android-hardware-media-c2-hal-2-0-google=stopped
+    start shiba_c2_google

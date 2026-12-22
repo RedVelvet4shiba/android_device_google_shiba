@@ -1,0 +1,4 @@
+service shiba_trust /system_ext/bin/hw/shiba_trust
+    class hal
+    user system
+    group system

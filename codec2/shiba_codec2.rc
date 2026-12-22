@@ -1,0 +1,9 @@
+service shiba_codec2 /system/bin/hw/shiba_codec2
+    class hal
+    user mediacodec
+    group camera drmrpc mediadrm graphics
+
+service shiba_codec2_google /system/bin/hw/shiba_codec2 default1
+    class hal
+    user mediacodec
+    group camera drmrpc mediadrm graphics

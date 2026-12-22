@@ -1,0 +1,4 @@
+service shiba_bluetooth /system/bin/hw/shiba_bluetooth
+    class hal
+    user bluetooth
+    group bluetooth

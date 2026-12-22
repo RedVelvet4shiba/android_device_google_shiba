@@ -1,0 +1,4 @@
+service shiba_fingerprint /system/bin/hw/shiba_fingerprint
+    class hal
+    user system
+    group system

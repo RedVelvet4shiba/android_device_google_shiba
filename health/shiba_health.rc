@@ -1,0 +1,6 @@
+service shiba_health /system/bin/hw/shiba_health
+    class hal
+    user system
+    group system
+    capabilities WAKE_ALARM
+    file /dev/kmsg w

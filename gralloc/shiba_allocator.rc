@@ -1,0 +1,4 @@
+service shiba_allocator /system/bin/hw/shiba_allocator
+    class hal
+    user system
+    group graphics

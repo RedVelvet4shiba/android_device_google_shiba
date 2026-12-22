@@ -1,0 +1,5 @@
+vintf_compatibility_matrix {
+    name: "framework_compatibility_matrix.8.xml",
+    stem: "compatibility_matrix.8.xml",
+    srcs: ["compatibility_matrix.8.xml"],
+}

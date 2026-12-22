@@ -1,0 +1,66 @@
+#pragma once
+
+#include <system/audio.h>
+
+struct DeviceMapping
+{
+    audio_devices_t legacy;
+    int32_t type;
+    const char* connection;
+};
+
+constexpr DeviceMapping kDevices[] = {
+    {AUDIO_DEVICE_IN_ANLG_DOCK_HEADSET, 14, "analog"},
+    {AUDIO_DEVICE_IN_BACK_MIC, 10, ""},
+    {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, 4, "bt-a2dp"},
+    {AUDIO_DEVICE_IN_BLUETOOTH_BLE, 4, "bt-le"},
+    {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, 7, "bt-sco"},
+    {AUDIO_DEVICE_IN_BUILTIN_MIC, 9, ""},
+    {AUDIO_DEVICE_IN_BUS, 4, ""},
+    {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, 14, "usb"},
+    {AUDIO_DEVICE_IN_ECHO_REFERENCE, 5, ""},
+    {AUDIO_DEVICE_IN_FM_TUNER, 6, ""},
+    {AUDIO_DEVICE_IN_HDMI, 4, "hdmi"},
+    {AUDIO_DEVICE_IN_HDMI_ARC, 4, "hdmi-arc"},
+    {AUDIO_DEVICE_IN_IP, 4, "ip-v4"},
+    {AUDIO_DEVICE_IN_LINE, 4, "analog"},
+    {AUDIO_DEVICE_IN_LOOPBACK, 8, ""},
+    {AUDIO_DEVICE_IN_PROXY, 3, "virtual"},
+    {AUDIO_DEVICE_IN_REMOTE_SUBMIX, 11, "virtual"},
+    {AUDIO_DEVICE_IN_SPDIF, 4, "spdif"},
+    {AUDIO_DEVICE_IN_TELEPHONY_RX, 12, ""},
+    {AUDIO_DEVICE_IN_TV_TUNER, 13, ""},
+    {AUDIO_DEVICE_IN_USB_ACCESSORY, 2, "usb"},
+    {AUDIO_DEVICE_IN_USB_DEVICE, 4, "usb"},
+    {AUDIO_DEVICE_IN_USB_HEADSET, 7, "usb"},
+    {AUDIO_DEVICE_IN_WIRED_HEADSET, 7, "analog"},
+    {AUDIO_DEVICE_OUT_ANLG_DOCK_HEADSET, 145, "analog"},
+    {AUDIO_DEVICE_OUT_AUX_LINE, 139, ""},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, 133, "bt-a2dp"},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, 136, "bt-a2dp"},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, 140, "bt-a2dp"},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, 133, "bt-sco"},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, 132, "bt-sco"},
+    {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, 137, "bt-sco"},
+    {AUDIO_DEVICE_OUT_BUS, 133, ""},
+    {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, 145, "usb"},
+    {AUDIO_DEVICE_OUT_EARPIECE, 141, ""},
+    {AUDIO_DEVICE_OUT_ECHO_CANCELLER, 134, ""},
+    {AUDIO_DEVICE_OUT_FM, 135, ""},
+    {AUDIO_DEVICE_OUT_HDMI, 133, "hdmi"},
+    {AUDIO_DEVICE_OUT_HDMI_ARC, 133, "hdmi-arc"},
+    {AUDIO_DEVICE_OUT_HEARING_AID, 138, "wireless"},
+    {AUDIO_DEVICE_OUT_IP, 133, "ip-v4"},
+    {AUDIO_DEVICE_OUT_LINE, 133, "analog"},
+    {AUDIO_DEVICE_OUT_PROXY, 131, "virtual"},
+    {AUDIO_DEVICE_OUT_REMOTE_SUBMIX, 143, "virtual"},
+    {AUDIO_DEVICE_OUT_SPDIF, 133, "spdif"},
+    {AUDIO_DEVICE_OUT_SPEAKER, 140, ""},
+    {AUDIO_DEVICE_OUT_SPEAKER_SAFE, 142, ""},
+    {AUDIO_DEVICE_OUT_TELEPHONY_TX, 144, ""},
+    {AUDIO_DEVICE_OUT_USB_ACCESSORY, 130, "usb"},
+    {AUDIO_DEVICE_OUT_USB_DEVICE, 133, "usb"},
+    {AUDIO_DEVICE_OUT_USB_HEADSET, 137, "usb"},
+    {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 136, "analog"},
+    {AUDIO_DEVICE_OUT_WIRED_HEADSET, 137, "analog"},
+};

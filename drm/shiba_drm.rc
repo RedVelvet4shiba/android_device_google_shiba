@@ -1,0 +1,4 @@
+service shiba_drm /system/bin/hw/shiba_drm
+    class hal
+    user media
+    group mediadrm drmrpc

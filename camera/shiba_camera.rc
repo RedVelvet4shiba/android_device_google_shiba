@@ -1,0 +1,4 @@
+service shiba_camera /system/bin/hw/shiba_camera
+    class hal
+    user cameraserver
+    group camera

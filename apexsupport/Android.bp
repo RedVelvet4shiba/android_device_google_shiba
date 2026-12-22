@@ -1,0 +1,13 @@
+cc_library_shared {
+    name: "libapexsupport",
+    srcs: ["apexsupport.cpp"],
+    compile_multilib: "64",
+    shared_libs: [
+        "libdl_android",
+        "liblog",
+    ],
+    static_libs: [
+        "lib_apex_manifest_proto_lite",
+        "libprotobuf-cpp-lite",
+    ],
+}

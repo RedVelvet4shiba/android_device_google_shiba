@@ -1,0 +1,6 @@
+service shiba_bootctl /system/bin/shiba_bootctl
+    class early_hal
+    user root
+    group root
+    interface android.hardware.boot@1.0::IBootControl default
+    interface android.hardware.boot@1.1::IBootControl default

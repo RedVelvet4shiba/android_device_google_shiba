@@ -1,0 +1,4 @@
+service shiba_thermal /system/bin/hw/shiba_thermal
+    class hal
+    user system
+    group system

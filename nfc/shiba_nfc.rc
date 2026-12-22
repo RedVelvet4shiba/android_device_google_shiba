@@ -1,0 +1,4 @@
+service shiba_nfc /system/bin/hw/shiba_nfc
+    class hal
+    user nfc
+    group nfc

@@ -1,0 +1,42 @@
+on property:sys.usb.configfs=2
+    setprop sys.usb.controller "11210000.dwc3"
+    setprop sys.usb.configfs 1
+
+on init && property:ro.boot.serialconsole=0
+    stop console
+
+on property:ro.persistent_properties.ready=true && property:persist.bluetooth.a2dp_offload.disabled=false
+    setprop persist.bluetooth.a2dp_offload.disabled true
+
+on init
+    setprop ro.vendor.api_level 202604
+    setprop media.c2.hal.selection aidl
+    write /sys/block/zram0/comp_algorithm lz77eh
+
+on post-fs-data
+    setprop ro.fstype.data f2fs
+    mkdir /data/vendor/mediadrm 0770 media mediadrm
+
+on property:init.svc.vendor.health-zuma=running
+    stop vendor.health-zuma
+
+on property:init.svc.vendor.health-zuma=restarting
+    stop vendor.health-zuma
+
+on property:init.svc.vendor-dolby-media-c2-hal=running
+    stop vendor-dolby-media-c2-hal
+
+on property:init.svc.vendor-dolby-media-c2-hal=restarting
+    stop vendor-dolby-media-c2-hal
+
+on property:init.svc.hal_neuralnetworks_darwinn=running
+    stop hal_neuralnetworks_darwinn
+
+on property:init.svc.hal_neuralnetworks_darwinn=restarting
+    stop hal_neuralnetworks_darwinn
+
+on property:init.svc.vendor.secretkeeper.trusty=running
+    stop vendor.secretkeeper.trusty
+
+on property:init.svc.vendor.secretkeeper.trusty=restarting
+    stop vendor.secretkeeper.trusty

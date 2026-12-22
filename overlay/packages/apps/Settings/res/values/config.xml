@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_show_smooth_display">true</bool>
+    <integer name="config_fingerprintSensorLocation">1</integer>
+    <item name="fingerprint_sensor_location_fraction_x" type="fraction">50%</item>
+    <item name="fingerprint_sensor_location_fraction_y" type="fraction">73.46%</item>
+</resources>

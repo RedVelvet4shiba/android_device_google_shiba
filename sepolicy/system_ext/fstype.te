@@ -1,0 +1,2 @@
+type fstype_prop, property_type;
+get_prop(vendor_init, fstype_prop)

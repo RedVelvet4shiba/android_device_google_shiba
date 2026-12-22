@@ -1,0 +1,41 @@
+package android.hardware.radio.sim;
+
+interface IRadioSim {
+  oneway void areUiccApplicationsEnabled(in int serial);
+  oneway void changeIccPin2ForApp(in int serial, in @utf8InCpp String oldPin2, in @utf8InCpp String newPin2, in @utf8InCpp String aid);
+  oneway void changeIccPinForApp(in int serial, in @utf8InCpp String oldPin, in @utf8InCpp String newPin, in @utf8InCpp String aid);
+  oneway void enableUiccApplications(in int serial, in boolean enable);
+  oneway void getAllowedCarriers(in int serial);
+  oneway void getCdmaSubscription(in int serial);
+  oneway void getCdmaSubscriptionSource(in int serial);
+  oneway void getFacilityLockForApp(in int serial, in @utf8InCpp String facility, in @utf8InCpp String password, in int serviceClass, in @utf8InCpp String appId);
+  oneway void getIccCardStatus(in int serial);
+  oneway void getImsiForApp(in int serial, in @utf8InCpp String aid);
+  oneway void getSimPhonebookCapacity(in int serial);
+  oneway void getSimPhonebookRecords(in int serial);
+  oneway void iccCloseLogicalChannel(in int serial, in int channelId);
+  oneway void iccIoForApp(in int serial, in android.hardware.radio.sim.IccIo iccIo);
+  oneway void iccOpenLogicalChannel(in int serial, in @utf8InCpp String aid, in int p2);
+  oneway void iccTransmitApduBasicChannel(in int serial, in android.hardware.radio.sim.SimApdu message);
+  oneway void iccTransmitApduLogicalChannel(in int serial, in android.hardware.radio.sim.SimApdu message);
+  oneway void reportStkServiceIsRunning(in int serial);
+  oneway void requestIccSimAuthentication(in int serial, in int authContext, in @utf8InCpp String authData, in @utf8InCpp String aid);
+  oneway void responseAcknowledgement();
+  oneway void sendEnvelope(in int serial, in @utf8InCpp String contents);
+  oneway void sendEnvelopeWithStatus(in int serial, in @utf8InCpp String contents);
+  oneway void sendTerminalResponseToSim(in int serial, in @utf8InCpp String contents);
+  oneway void setAllowedCarriers(in int serial, in android.hardware.radio.sim.CarrierRestrictions carriers, in android.hardware.radio.sim.SimLockMultiSimPolicy multiSimPolicy);
+  oneway void setCarrierInfoForImsiEncryption(in int serial, in android.hardware.radio.sim.ImsiEncryptionInfo imsiEncryptionInfo);
+  oneway void setCdmaSubscriptionSource(in int serial, in android.hardware.radio.sim.CdmaSubscriptionSource cdmaSub);
+  oneway void setFacilityLockForApp(in int serial, in @utf8InCpp String facility, in boolean lockState, in @utf8InCpp String password, in int serviceClass, in @utf8InCpp String appId);
+  oneway void setResponseFunctions(in android.hardware.radio.sim.IRadioSimResponse radioSimResponse, in android.hardware.radio.sim.IRadioSimIndication radioSimIndication);
+  oneway void setSimCardPower(in int serial, in android.hardware.radio.sim.CardPowerState powerUp);
+  oneway void setUiccSubscription(in int serial, in android.hardware.radio.sim.SelectUiccSub uiccSub);
+  oneway void supplyIccPin2ForApp(in int serial, in @utf8InCpp String pin2, in @utf8InCpp String aid);
+  oneway void supplyIccPinForApp(in int serial, in @utf8InCpp String pin, in @utf8InCpp String aid);
+  oneway void supplyIccPuk2ForApp(in int serial, in @utf8InCpp String puk2, in @utf8InCpp String pin2, in @utf8InCpp String aid);
+  oneway void supplyIccPukForApp(in int serial, in @utf8InCpp String puk, in @utf8InCpp String pin, in @utf8InCpp String aid);
+  oneway void supplySimDepersonalization(in int serial, in android.hardware.radio.sim.PersoSubstate persoType, in @utf8InCpp String controlKey);
+  oneway void updateSimPhonebookRecords(in int serial, in android.hardware.radio.sim.PhonebookRecordInfo recordInfo);
+  oneway void iccCloseLogicalChannelWithSessionInfo(in int serial, in android.hardware.radio.sim.SessionInfo sessionInfo);
+}

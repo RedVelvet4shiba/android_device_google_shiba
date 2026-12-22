@@ -1,0 +1,4 @@
+service shiba_sensors /system/bin/hw/shiba_sensors
+    class hal
+    user system
+    group system

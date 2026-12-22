@@ -1,0 +1,52 @@
+genrule {
+    name: "shiba_sensors_callback",
+    tools: ["aidl"],
+    srcs: [
+        "android/hardware/sensors/ISensorsCallback.aidl",
+        "android/hardware/sensors/SensorInfo.aidl",
+    ],
+    cmd: "$(location aidl) --lang=cpp --structured --stability=vintf " +
+        "-Idevice/google/shiba/sensors " +
+        "-o $(genDir) -h $(genDir) $(in)",
+    out: [
+        "android/hardware/sensors/ISensorsCallback.cpp",
+        "android/hardware/sensors/ISensorsCallback.h",
+        "android/hardware/sensors/BnSensorsCallback.h",
+        "android/hardware/sensors/BpSensorsCallback.h",
+        "android/hardware/sensors/SensorInfo.cpp",
+        "android/hardware/sensors/SensorInfo.h",
+        "android/hardware/sensors/BnSensorInfo.h",
+        "android/hardware/sensors/BpSensorInfo.h",
+    ],
+}
+
+cc_binary {
+    name: "shiba_sensors",
+    relative_install_path: "hw",
+    srcs: [
+        "android/hardware/common/**/*.aidl",
+        "android/hardware/sensors/ISensors.aidl",
+        "android/hardware/sensors/SharedMemInfo.aidl",
+        "Callback.cpp",
+        "service.cpp",
+    ],
+    aidl: {
+        local_include_dirs: ["."],
+    },
+    generated_headers: ["shiba_sensors_callback"],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "android.hardware.sensors@2.0",
+        "android.hardware.sensors@2.1",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "libfmq",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    init_rc: ["shiba_sensors.rc"],
+    vintf_fragments: ["shiba_sensors.xml"],
+    cpp_std: "c++17",
+}

@@ -1,0 +1,42 @@
+cc_library_shared {
+    name: "audio.primary.shiba",
+    relative_install_path: "hw",
+    srcs: ["AudioHal.cpp"],
+    static_libs: ["libshiba_audio_aidl"],
+    shared_libs: [
+        "libbinder",
+        "libcutils",
+        "libfmq",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [
+        "libaudio_system_headers",
+        "libhardware_headers",
+    ],
+    cpp_std: "c++17",
+}
+
+cc_binary {
+    name: "shiba_audio",
+    relative_install_path: "hw",
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "android.hardware.audio@6.0",
+        "android.hardware.audio.effect@6.0",
+        "android.hardware.bluetooth.audio@2.0",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    required: [
+        "android.hardware.audio@6.0-impl",
+        "android.hardware.audio.effect@6.0-impl",
+        "android.hardware.bluetooth.audio@2.0-impl",
+        "audio.bluetooth.default",
+        "audio.primary.shiba",
+    ],
+    init_rc: ["shiba_audio.rc"],
+    vintf_fragments: ["shiba_audio.xml"],
+}

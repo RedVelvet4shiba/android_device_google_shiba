@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="status_bar_padding_top">1dp</dimen>
+    <dimen name="status_bar_header_height_keyguard">125px</dimen>
+    <dimen name="system_icons_keyguard_padding_end">8dp</dimen>
+    <dimen name="system_icons_super_container_avatarless_margin_end">56px</dimen>
+    <dimen name="multi_user_switch_keyguard_margin">40px</dimen>
+    <dimen name="keyguard_carrier_text_margin">90px</dimen>
+</resources>

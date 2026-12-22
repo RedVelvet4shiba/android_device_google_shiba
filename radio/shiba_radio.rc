@@ -1,0 +1,4 @@
+service shiba_radio /system/bin/hw/shiba_radio
+    class hal
+    user radio
+    group radio inet misc

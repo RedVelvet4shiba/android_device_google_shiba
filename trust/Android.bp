@@ -1,0 +1,29 @@
+genrule {
+    name: "shiba_trust_aidl",
+    tools: ["aidl"],
+    srcs: ["android/hardware/usb/IUsb.aidl"],
+    cmd: "$(location aidl) --lang=cpp --structured -Idevice/google/shiba/trust -o $(genDir) -h $(genDir) $(in)",
+    out: [
+        "android/hardware/usb/BnUsb.h",
+        "android/hardware/usb/BpUsb.h",
+        "android/hardware/usb/IUsb.cpp",
+        "android/hardware/usb/IUsb.h",
+    ],
+}
+
+cc_binary {
+    name: "shiba_trust",
+    relative_install_path: "hw",
+    system_ext_specific: true,
+    srcs: ["service.cpp", "Interfaces.cpp"],
+    generated_headers: ["shiba_trust_aidl"],
+    shared_libs: [
+        "libbinder",
+        "libhidlbase",
+        "libutils",
+        "vendor.lineage.trust@1.0",
+    ],
+    init_rc: ["shiba_trust.rc"],
+    vintf_fragments: ["shiba_trust.xml"],
+    cpp_std: "c++17",
+}
