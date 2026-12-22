@@ -45,6 +45,12 @@ PRODUCT_PACKAGES += \
     libshiba_gralloc \
     shiba_keymint \
     shiba_audio \
+    libbundlewrapper \
+    libreverbwrapper \
+    libvisualizer \
+    libdownmix \
+    libldnhncr \
+    libdynproc \
     shiba_sensors \
     shiba_fingerprint \
     wpa_supplicant \
