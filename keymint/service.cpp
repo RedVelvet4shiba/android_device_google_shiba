@@ -62,6 +62,44 @@ std::optional<MintParams> toMint(const Params& params)
     return result;
 }
 
+void addMintDefaults(MintParams& params)
+{
+    std::optional<KMV1::Algorithm> algorithm;
+    bool curve = false, notBefore = false, notAfter = false;
+    int32_t size = 256;
+
+    for (const auto& p : params)
+    {
+        curve |= p.tag == KMV1::Tag::EC_CURVE;
+        notBefore |= p.tag == KMV1::Tag::CERTIFICATE_NOT_BEFORE;
+        notAfter |= p.tag == KMV1::Tag::CERTIFICATE_NOT_AFTER;
+
+        if (auto v = KMV1::authorizationValue(KMV1::TAG_ALGORITHM, p))
+            algorithm = v->get();
+
+        if (auto v = KMV1::authorizationValue(KMV1::TAG_KEY_SIZE, p))
+            size = v->get();
+    }
+
+    if (algorithm != KMV1::Algorithm::EC && algorithm != KMV1::Algorithm::RSA)
+        return;
+
+    if (!notBefore)
+        params.push_back(KMV1::makeKeyParameter(KMV1::TAG_CERTIFICATE_NOT_BEFORE, int64_t{0}));
+
+    if (!notAfter)
+        params.push_back(KMV1::makeKeyParameter(KMV1::TAG_CERTIFICATE_NOT_AFTER, int64_t{253402300799000}));
+
+    if (algorithm != KMV1::Algorithm::EC || curve)
+        return;
+
+    static const std::map<int32_t, KMV1::EcCurve> curves = {
+        {224, KMV1::EcCurve::P_224}, {256, KMV1::EcCurve::P_256}, {384, KMV1::EcCurve::P_384}, {521, KMV1::EcCurve::P_521}};
+    auto match = curves.find(size);
+    if (match != curves.end())
+        params.push_back(KMV1::makeKeyParameter(KMV1::TAG_EC_CURVE, match->second));
+}
+
 Params toLegacy(const MintParams& params)
 {
     std::vector<KeyParameter> result;
@@ -233,6 +271,8 @@ class KeyMintBridge final : public V4_1::IKeymasterDevice
         ALOGI("Shiba KeyMint generateKey entered");
 
         auto input = toMint(params);
+        if (input)
+            addMintDefaults(*input);
         KMV1::KeyCreationResult result;
         ALOGI("Shiba KeyMint generateKey converted %d", input.has_value());
 
@@ -247,6 +287,8 @@ class KeyMintBridge final : public V4_1::IKeymasterDevice
     Return<void> importKey(const Params& params, KeyFormat format, const Blob& data, importKey_cb cb) override
     {
         auto input = toMint(params);
+        if (input)
+            addMintDefaults(*input);
         KMV1::KeyCreationResult result;
         auto rc = input ? error(device->importKey(*input, static_cast<KMV1::KeyFormat>(format), data, nullptr, &result))
                         : ErrorCode::INVALID_TAG;

@@ -3,7 +3,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/mainline_system.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_system_ext.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_product.mk)
-$(call inherit-product-if-exists, vendor/shiba-plus/config.mk)
+-include vendor/shiba-plus/config.mk
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_PACKAGE_OVERLAYS += device/google/shiba/overlay

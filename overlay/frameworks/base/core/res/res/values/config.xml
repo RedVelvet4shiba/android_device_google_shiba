@@ -187,4 +187,8 @@
     </string>
 
     <integer name="config_num_physical_slots">2</integer>
+
+    <string-array name="config_biometric_sensors" translatable="false">
+        <item>0:2:15</item>
+    </string-array>
 </resources>
