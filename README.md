@@ -13,6 +13,7 @@ repo init -u https://github.com/LineageOS/android.git -b lineage-18.1
 
 # Add the device tree at device/google/shiba and the shiba-patches repository at shiba-patches.
 mkdir -p .repo/local_manifests
+
 cat > .repo/local_manifests/shiba.xml << EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
